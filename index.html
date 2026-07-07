@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BootBikeShop - Custom Classic Motorcycle</title>
+
+    <!-- Font Awesome 6 (ฟรี) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <!-- Google Fonts: Prompt + Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- CSS หลัก -->
+    <style>
+        /* ============================================================
+               style.css — ธีม Material Design + Dark Mode + Responsive
+               ============================================================ */
+
+        /* ---------- CSS Variables (Light / Dark) ---------- */
+        :root {
+            /* สีหลัก: ดำ-ครีม-วินเทจ */
+            --color-primary: #1a1a1a;
+            --color-secondary: #d4c5a9;
+            --color-accent: #8b7a5e;
+            --color-cream: #f5efe6;
+            --color-gold: #b8945c;
+            --color-text: #1a1a1a;
+            --color-text-light: #5a4a3a;
+            --color-bg: #faf8f5;
+            --color-card-bg: #ffffff;
+            --color-border: #e8e0d6;
+            --color-shadow: rgba(26, 26, 26, 0.08);
+            --color-shadow-hover: rgba(26, 26, 26, 0.16);
+            --color-nav-bg: rgba(26, 26, 26, 0.92);
+            --color-footer-bg: #1a1a1a;
+            --color-footer-text: #d4c5a9;
+            --color-input-bg: #ffffff;
+            --color-input-border: #d4c5a9;
+            --color-btn-primary: #1a1a1a;
+            --color-btn-primary-text: #f5efe6;
+            --color-btn-secondary: #d4c5a9;
+            --color-btn-secondary-text: #1a1a1a;
+            --color-toast-bg: #1a1a1a;
+            --color-toast-text: #f5efe6;
+            --color-modal-overlay: rgba(0, 0, 0, 0.55);
+            --transition-speed: 0.3s;
+            --border-radius: 12px;
+            --font-family: 'Prompt', 'Montserrat', sans-serif;
+        }
+
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --color-primary: #f5efe6;
+            --color-secondary: #8b7a5e;
+            --color-text: #f5efe6;
+            --color-text-light: #d4c5a9;
+            --color-bg: #1a1a1a;
+            --color-card-bg: #2a2a2a;
+            --color-border: #3a3a3a;
+            --color-shadow: rgba(0, 0, 0, 0.4);
+            --color-shadow-hover: rgba(0, 0, 0, 0.6);
+            --color-nav-bg: rgba(20, 20, 20, 0.95);
+            --color-footer-bg: #0d0d0d;
+            --color-footer-text: #b8945c;
+            --color-input-bg: #2a2a2a;
+            --color-input-border: #5a4a3a;
+            --color-btn-primary: #d4c5a9;
+            --color-btn-primary-text: #1a1a1a;
+            --color-btn-secondary: #3a3a3a;
+            --color-btn-secondary-text: #d4c5a9;
+            --color-toast-bg: #d4c5a9;
+            --color-toast-text: #1a1a1a;
+            --color-modal-overlay: rgba(0, 0, 0, 0.75);
+        }
+
+        /* ---------- Reset & Base ---------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            line-height: 1.6;
+            padding-top: 72px;
+            /* ชดเชย header fixed */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            outline: none;
+            background: none;
+        }
+
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            outline: none;
+            border: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-secondary);
+            border-radius: 4px;
+        }
+
+        /* ---------- Utility ---------- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 60px;
+            height: 4px;
+            background: var(--color-gold);
+            border-radius: 2px;
+        }
+        .section-title.centered::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .section-title.centered {
+            display: block;
+            text-align: center;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+        .mt-1 {
+            margin-top: 1rem;
+        }
+        .mt-2 {
+            margin-top: 2rem;
+        }
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: var(--color-secondary);
+            color: var(--color-btn-primary-text);
+            letter-spacing: 0.02em;
+        }
+
+        /* ---------- Header / Navbar ---------- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--color-nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0 20px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--color-border);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .navbar .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--color-cream);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+        .navbar .brand img {
+            height: 40px;
+            width: auto;
+            border-radius: 6px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 2px;
+        }
+        .navbar .brand span {
+            color: var(--color-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--color-cream);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.25s ease, color 0.25s ease;
+            position: relative;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(212, 197, 169, 0.18);
+            color: var(--color-secondary);
+        }
+        .nav-links a i {
+            margin-right: 6px;
+        }
+
+        /* ปุ่ม Toggle Dark + Login */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-actions button {
+            color: var(--color-cream);
+            font-size: 1.2rem;
+            padding: 8px 10px;
+            border-radius: 8px;
+            transition: background 0.25s ease;
+        }
+        .nav-actions button:hover {
+            background: rgba(212, 197, 169, 0.18);
+        }
+
+        /* Hamburger (Mobile) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--color-cream);
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ---------- Hero Banner ---------- */
+        .hero {
+            position: relative;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary);
+            color: var(--color-cream);
+            padding: 40px 20px;
+            overflow: hidden;
+            background-image: url('https://media.gentlemansride.online/tenant/0c3bf7ee-6d5e-4386-b329-a84c7b694c41/image/tenant/520a7268-3a3e-4988-9993-7a1941dc0289-dgr27_std_twitter.png');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            background-color: rgba(20, 20, 20, 0.55);
+            border-bottom: 4px solid var(--color-gold);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.7) 0%, rgba(26, 26, 26, 0.3) 100%);
+            z-index: 1;
+        }
+        .hero .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 780px;
+        }
+        .hero .hero-content h1 {
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 0.5rem;
+        }
+        .hero .hero-content h1 span {
+            color: var(--color-gold);
+        }
+        .hero .hero-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+        .hero .hero-content .btn-hero {
+            display: inline-block;
+            padding: 14px 40px;
+            background: var(--color-gold);
+            color: #1a1a1a;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 20px rgba(184, 148, 92, 0.35);
+        }
+        .hero .hero-content .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(184, 148, 92, 0.5);
+        }
+
+        /* ---------- Products Section ---------- */
+        .products-section {
+            padding: 60px 0 80px;
+        }
+
+        /* Search + Filter bar */
+        .product-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            padding: 16px 20px;
+            background: var(--color-card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 12px var(--color-shadow);
+            border: 1px solid var(--color-border);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .product-controls .search-box {
+            flex: 1 1 240px;
+            display: flex;
+            align-items: center;
+            background: var(--color-input-bg);
+            border-radius: 30px;
+            padding: 0 16px;
+            border: 1.5px solid var(--color-input-border);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-controls .search-box:focus-within {
+            border-color: var(--color-gold);
+            box-shadow: 0 0 0 4px rgba(184, 148, 92, 0.2);
+        }
+        .product-controls .search-box i {
+            color: var(--color-text-light);
+            font-size: 1rem;
+        }
+        .product-controls .search-box input {
+            flex: 1;
+            padding: 12px 14px;
+            background: transparent;
+            color: var(--color-text);
+            font-size: 0.95rem;
+            border: none;
+            outline: none;
+        }
+        .product-controls .search-box input::placeholder {
+            color: var(--color-text-light);
+            opacity: 0.6;
+        }
+
+        .product-controls .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .product-controls .filter-group .filter-btn {
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            background: var(--color-bg);
+            color: var(--color-text-light);
+            border: 1.5px solid var(--color-border);
+            transition: all 0.25s ease;
+        }
+        .product-controls .filter-group .filter-btn:hover {
+            background: var(--color-secondary);
+            color: var(--color-btn-primary-text);
+            border-color: var(--color-secondary);
+        }
+        .product-controls .filter-group .filter-btn.active {
+            background: var(--color-primary);
+            color: var(--color-cream);
+            border-color: var(--color-primary);
+        }
+        [data-theme="dark"] .product-controls .filter-group .filter-btn.active {
+            background: var(--color-gold);
+            color: #1a1a1a;
+            border-color: var(--color-gold);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: var(--color-card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 16px var(--color-shadow);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.3s ease;
+            border: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 36px var(--color-shadow-hover);
+        }
+
+        .product-card .card-img {
+            height: 200px;
+            background: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .product-card .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .card-img img {
+            transform: scale(1.04);
+        }
+
+        .product-card .card-body {
+            padding: 18px 20px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card .card-body .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--color-text);
+        }
+        .product-card .card-body .card-category {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+            margin-bottom: 6px;
+            font-weight: 400;
+        }
+        .product-card .card-body .card-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 8px;
+        }
+        .product-card .card-body .card-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.5;
+            flex: 1;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .product-card .card-body .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+        .product-card .card-body .card-actions button {
+            flex: 1;
+            min-width: 60px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .product-card .card-body .card-actions .btn-edit {
+            background: var(--color-secondary);
+            color: var(--color-btn-secondary-text);
+        }
+        .product-card .card-body .card-actions .btn-edit:hover {
+            background: var(--color-gold);
+            color: #1a1a1a;
+        }
+        .product-card .card-body .card-actions .btn-delete {
+            background: #c0392b;
+            color: #fff;
+        }
+        .product-card .card-body .card-actions .btn-delete:hover {
+            background: #e74c3c;
+        }
+
+        /* ข้อความเมื่อไม่มีสินค้า */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--color-text-light);
+        }
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        /* ---------- Admin Panel (เฉพาะ Admin) ---------- */
+        .admin-panel {
+            margin-top: 40px;
+            padding: 28px 24px;
+            background: var(--color-card-bg);
+            border-radius: var(--border-radius);
+            border: 2px solid var(--color-gold);
+            box-shadow: 0 4px 24px var(--color-shadow);
+            transition: background 0.3s ease;
+        }
+        .admin-panel .admin-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+        .admin-panel .admin-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-text);
+        }
+        .admin-panel .admin-header h3 i {
+            color: var(--color-gold);
+        }
+
+        .admin-panel .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .admin-panel .admin-actions button {
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .admin-panel .admin-actions .btn-add-product {
+            background: var(--color-gold);
+            color: #1a1a1a;
+        }
+        .admin-panel .admin-actions .btn-add-product:hover {
+            background: #a8854a;
+            transform: scale(1.02);
+        }
+        .admin-panel .admin-actions .btn-add-category {
+            background: var(--color-secondary);
+            color: var(--color-btn-secondary-text);
+        }
+        .admin-panel .admin-actions .btn-add-category:hover {
+            background: var(--color-gold);
+            color: #1a1a1a;
+        }
+        .admin-panel .admin-actions .btn-logout {
+            background: #c0392b;
+            color: #fff;
+        }
+        .admin-panel .admin-actions .btn-logout:hover {
+            background: #e74c3c;
+        }
+
+        /* ---------- Category Manager ---------- */
+        .category-manager {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+        }
+        .category-manager .cat-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .category-manager .cat-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px 6px 18px;
+            background: var(--color-bg);
+            border-radius: 30px;
+            border: 1px solid var(--color-border);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+        .category-manager .cat-item .cat-actions {
+            display: flex;
+            gap: 4px;
+        }
+        .category-manager .cat-item .cat-actions button {
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+        .category-manager .cat-item .cat-actions .cat-edit {
+            background: var(--color-secondary);
+            color: var(--color-btn-secondary-text);
+        }
+        .category-manager .cat-item .cat-actions .cat-edit:hover {
+            background: var(--color-gold);
+            color: #1a1a1a;
+        }
+        .category-manager .cat-item .cat-actions .cat-delete {
+            background: #c0392b;
+            color: #fff;
+        }
+        .category-manager .cat-item .cat-actions .cat-delete:hover {
+            background: #e74c3c;
+        }
+
+        /* ---------- Modal ---------- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: var(--color-modal-overlay);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.25s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--color-card-bg);
+            border-radius: var(--border-radius);
+            max-width: 540px;
+            width: 100%;
+            padding: 32px 28px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-border);
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .modal-box .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .modal-box .modal-title i {
+            color: var(--color-gold);
+        }
+        .modal-box .form-group {
+            margin-bottom: 18px;
+        }
+        .modal-box .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            color: var(--color-text);
+        }
+        .modal-box .form-group input,
+        .modal-box .form-group select,
+        .modal-box .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1.5px solid var(--color-input-border);
+            background: var(--color-input-bg);
+            color: var(--color-text);
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .modal-box .form-group input:focus,
+        .modal-box .form-group select:focus,
+        .modal-box .form-group textarea:focus {
+            border-color: var(--color-gold);
+            box-shadow: 0 0 0 4px rgba(184, 148, 92, 0.2);
+        }
+        .modal-box .form-group textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .modal-box .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .modal-box .modal-actions button {
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+        .modal-box .modal-actions .btn-confirm {
+            background: var(--color-gold);
+            color: #1a1a1a;
+        }
+        .modal-box .modal-actions .btn-confirm:hover {
+            background: #a8854a;
+            transform: scale(1.02);
+        }
+        .modal-box .modal-actions .btn-cancel {
+            background: var(--color-border);
+            color: var(--color-text);
+        }
+        .modal-box .modal-actions .btn-cancel:hover {
+            background: var(--color-text-light);
+            color: var(--color-cream);
+        }
+        .modal-box .modal-actions .btn-danger {
+            background: #c0392b;
+            color: #fff;
+        }
+        .modal-box .modal-actions .btn-danger:hover {
+            background: #e74c3c;
+        }
+
+        /* ---------- Toast Notification ---------- */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 380px;
+            width: 100%;
+        }
+        .toast {
+            padding: 16px 22px;
+            border-radius: var(--border-radius);
+            background: var(--color-toast-bg);
+            color: var(--color-toast-text);
+            font-weight: 500;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.4s ease;
+            border-left: 5px solid var(--color-gold);
+            font-size: 0.95rem;
+        }
+        .toast i {
+            font-size: 1.3rem;
+            color: var(--color-gold);
+        }
+        .toast.success {
+            border-left-color: #27ae60;
+        }
+        .toast.success i {
+            color: #27ae60;
+        }
+        .toast.error {
+            border-left-color: #e74c3c;
+        }
+        .toast.error i {
+            color: #e74c3c;
+        }
+        .toast.info {
+            border-left-color: #3498db;
+        }
+        .toast.info i {
+            color: #3498db;
+        }
+
+        /* ---------- Back to Top ---------- */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--color-gold);
+            color: #1a1a1a;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(184, 148, 92, 0.35);
+            transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            border: none;
+            cursor: pointer;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(184, 148, 92, 0.5);
+        }
+
+        /* ---------- Contact / Footer ---------- */
+        .contact-section {
+            padding: 60px 0 40px;
+            background: var(--color-card-bg);
+            border-top: 1px solid var(--color-border);
+            transition: background 0.3s ease;
+        }
+        .contact-section .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .contact-section .contact-grid .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: var(--border-radius);
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+        .contact-section .contact-grid .contact-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px var(--color-shadow);
+        }
+        .contact-section .contact-grid .contact-item i {
+            font-size: 1.6rem;
+            color: var(--color-gold);
+            width: 40px;
+            text-align: center;
+        }
+        .contact-section .contact-grid .contact-item .info {
+            font-size: 0.9rem;
+            color: var(--color-text);
+        }
+        .contact-section .contact-grid .contact-item .info strong {
+            display: block;
+            font-weight: 600;
+        }
+        .contact-section .contact-grid .contact-item .info span {
+            color: var(--color-text-light);
+            font-size: 0.85rem;
+        }
+
+        .footer {
+            background: var(--color-footer-bg);
+            color: var(--color-footer-text);
+            padding: 32px 20px;
+            text-align: center;
+            border-top: 2px solid var(--color-gold);
+        }
+        .footer .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer .footer-content .brand-footer {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .footer .footer-content .brand-footer span {
+            color: var(--color-gold);
+        }
+        .footer .footer-content p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        .footer .footer-social {
+            display: flex;
+            gap: 16px;
+            margin-top: 6px;
+        }
+        .footer .footer-social a {
+            color: var(--color-footer-text);
+            font-size: 1.3rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .footer .footer-social a:hover {
+            color: var(--color-gold);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- Animations ---------- */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 64px;
+            }
+            .navbar {
+                height: 64px;
+                padding: 0 16px;
+            }
+            .navbar .brand {
+                font-size: 1rem;
+            }
+            .navbar .brand img {
+                height: 32px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--color-nav-bg);
+                backdrop-filter: blur(12px);
+                padding: 20px 16px;
+                gap: 4px;
+                border-bottom: 1px solid var(--color-border);
+                display: none;
+                animation: slideUp 0.3s ease;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-links a {
+                width: 100%;
+                padding: 12px 16px;
+                font-size: 1rem;
+            }
+            .nav-actions {
+                gap: 4px;
+            }
+
+            .hero {
+                min-height: 45vh;
+                padding: 30px 16px;
+            }
+            .hero .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero .hero-content p {
+                font-size: 1rem;
+            }
+
+            .product-controls {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px;
+            }
+            .product-controls .search-box {
+                flex: 1;
+            }
+            .product-controls .filter-group {
+                justify-content: center;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 16px;
+            }
+            .product-card .card-img {
+                height: 150px;
+            }
+            .product-card .card-body {
+                padding: 14px 16px 16px;
+            }
+            .product-card .card-body .card-title {
+                font-size: 1rem;
+            }
+            .product-card .card-body .card-price {
+                font-size: 1.1rem;
+            }
+
+            .admin-panel {
+                padding: 20px 16px;
+            }
+            .admin-panel .admin-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .admin-panel .admin-actions {
+                justify-content: stretch;
+            }
+            .admin-panel .admin-actions button {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .modal-box {
+                padding: 24px 18px;
+                margin: 10px;
+            }
+
+            .contact-section .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toast-container {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+                max-width: 100%;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                left: 20px;
+                width: 42px;
+                height: 42px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .product-card .card-img {
+                height: 120px;
+            }
+            .product-card .card-body .card-desc {
+                -webkit-line-clamp: 1;
+            }
+            .product-card .card-body .card-actions button {
+                font-size: 0.7rem;
+                padding: 6px 8px;
+                min-width: 44px;
+            }
+            .modal-box .modal-actions button {
+                flex: 1;
+                justify-content: center;
+                padding: 10px 16px;
+            }
+        }
+
+        /* ---------- Login Overlay (mini) ---------- */
+        .login-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2500;
+            background: var(--color-modal-overlay);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-overlay.active {
+            display: flex;
+        }
+        .login-box {
+            background: var(--color-card-bg);
+            border-radius: var(--border-radius);
+            padding: 36px 32px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-border);
+            animation: slideUp 0.3s ease;
+        }
+        .login-box h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-text);
+        }
+        .login-box h3 i {
+            color: var(--color-gold);
+        }
+        .login-box p {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        .login-box .form-group {
+            margin-bottom: 16px;
+        }
+        .login-box .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1.5px solid var(--color-input-border);
+            background: var(--color-input-bg);
+            color: var(--color-text);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        .login-box .form-group input:focus {
+            border-color: var(--color-gold);
+            box-shadow: 0 0 0 4px rgba(184, 148, 92, 0.2);
+        }
+        .login-box .login-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .login-box .login-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+        }
+        .login-box .login-actions .btn-login {
+            background: var(--color-gold);
+            color: #1a1a1a;
+        }
+        .login-box .login-actions .btn-login:hover {
+            background: #a8854a;
+        }
+        .login-box .login-actions .btn-cancel-login {
+            background: var(--color-border);
+            color: var(--color-text);
+        }
+        .login-box .login-actions .btn-cancel-login:hover {
+            background: var(--color-text-light);
+            color: var(--color-cream);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar" id="navbar">
+        <div class="brand">
+            <img src="https://media.gentlemansride.online/tenant/0c3bf7ee-6d5e-4386-b329-a84c7b694c41/image/tenant/621bb2f3-2a9c-428f-af76-f8d121931b28-dgr-official-registered-logo.png" alt="BootBikeShop Logo" />
+            <span>BootBike</span>Shop
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#products" class="active"><i class="fas fa-store"></i> สินค้า</a></li>
+            <li><a href="#contact"><i class="fas fa-phone"></i> ติดต่อ</a></li>
+            <li id="adminNavLink" style="display:none;"><a href="#admin"><i class="fas fa-shield-alt"></i> Admin</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button id="themeToggle" aria-label="Toggle Dark Mode" title="切换 Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button id="loginBtn" aria-label="Login" title="Admin Login">
+                <i class="fas fa-user-lock"></i>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Boot<span>Bike</span>Shop</h1>
+            <p>we are ride — สร้างสรรค์มอเตอร์ไซค์คลาสสิกในแบบฉบับของคุณ</p>
+            <a href="#products" class="btn-hero"><i class="fas fa-motorcycle"></i> ดูสินค้าทั้งหมด</a>
+        </div>
+    </section>
+
+    <!-- ========== PRODUCTS SECTION ========== -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title centered">สินค้าของเรา</h2>
+
+            <!-- Search & Filter -->
+            <div class="product-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ค้นหาสินค้า..." />
+                </div>
+                <div class="filter-group" id="filterGroup">
+                    <button class="filter-btn active" data-category="all">ทั้งหมด</button>
+                    <!-- หมวดหมู่จะถูก render ด้วย JS -->
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid">
+                <!-- สินค้าจะถูก render ด้วย JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ADMIN PANEL (ซ่อนไว้, แสดงเมื่อ login) ========== -->
+    <section class="products-section" id="admin" style="display:none;">
+        <div class="container">
+            <div class="admin-panel" id="adminPanel">
+                <div class="admin-header">
+                    <h3><i class="fas fa-shield-alt"></i> แผงควบคุม Admin</h3>
+                    <div class="admin-actions">
+                        <button class="btn-add-product" id="btnAddProduct"><i class="fas fa-plus"></i> เพิ่มสินค้า</button>
+                        <button class="btn-add-category" id="btnAddCategory"><i class="fas fa-tags"></i> เพิ่มหมวดหมู่</button>
+                        <button class="btn-logout" id="btnLogout"><i class="fas fa-sign-out-alt"></i> ออกจากระบบ</button>
+                    </div>
+                </div>
+
+                <!-- Category Manager -->
+                <div class="category-manager">
+                    <h4 style="font-weight:600; font-size:1rem; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
+                        <i class="fas fa-tags" style="color:var(--color-gold);"></i> จัดการหมวดหมู่
+                    </h4>
+                    <div class="cat-list" id="categoryList">
+                        <!-- Render ด้วย JS -->
+                    </div>
+                </div>
+
+                <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--color-border);">
+                    <p style="font-size:0.9rem; color:var(--color-text-light);">
+                        <i class="fas fa-info-circle"></i> คลิกปุ่ม <strong>แก้ไข</strong> หรือ <strong>ลบ</strong> บนสินค้าเพื่อจัดการ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title centered">ติดต่อเรา</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="info">
+                        <strong>โทรศัพท์</strong>
+                        <span>092-663-9343</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-facebook"></i>
+                    <div class="info">
+                        <strong>Facebook</strong>
+                        <span>BootBikeShop</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-line"></i>
+                    <div class="info">
+                        <strong>LINE</strong>
+                        <span>@bootbikeshop</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="info">
+                        <strong>ที่อยู่</strong>
+                        <span>123 ถ.คลาสสิค, กรุงเทพฯ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="brand-footer">Boot<span>Bike</span>Shop</div>
+            <p>we are ride — Custom Classic Motorcycle</p>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="LINE"><i class="fab fa-line"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p style="font-size:0.8rem; opacity:0.5; margin-top:8px;">
+                &copy; 2026 BootBikeShop. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========== BACK TO TOP ========== -->
+    <button class="back-to-top" id="backToTop" aria-label="กลับด้านบน">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ========== TOAST CONTAINER ========== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ========== LOGIN OVERLAY ========== -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <h3><i class="fas fa-user-lock"></i> เข้าสู่ระบบ Admin</h3>
+            <p>กรุณากรอกรหัสผ่านเพื่อจัดการร้านค้า</p>
+            <div class="form-group">
+                <input type="password" id="loginPassword" placeholder="รหัสผ่าน Admin" />
+            </div>
+            <div class="login-actions">
+                <button class="btn-login" id="btnLoginSubmit"><i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ</button>
+                <button class="btn-cancel-login" id="btnLoginCancel">ยกเลิก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODAL OVERLAY (สำหรับ CRUD) ========== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box" id="modalBox">
+            <div class="modal-title" id="modalTitle">
+                <i class="fas fa-edit"></i> <span id="modalTitleText">จัดการสินค้า</span>
+            </div>
+            <form id="modalForm" autocomplete="off">
+                <input type="hidden" id="modalProductId" value="" />
+                <div class="form-group">
+                    <label for="modalName">ชื่อสินค้า</label>
+                    <input type="text" id="modalName" placeholder="ชื่อสินค้า" required />
+                </div>
+                <div class="form-group">
+                    <label for="modalPrice">ราคา (บาท)</label>
+                    <input type="number" id="modalPrice" placeholder="ราคา" required min="0" step="0.01" />
+                </div>
+                <div class="form-group">
+                    <label for="modalCategory">หมวดหมู่</label>
+                    <select id="modalCategory" required>
+                        <option value="">— เลือกหมวดหมู่ —</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modalDescription">รายละเอียด</label>
+                    <textarea id="modalDescription" rows="3" placeholder="รายละเอียดสินค้า"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="modalImage">URL รูปภาพ</label>
+                    <input type="text" id="modalImage" placeholder="https://example.com/image.jpg" />
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-confirm" id="modalConfirmBtn"><i class="fas fa-save"></i> บันทึก</button>
+                    <button type="button" class="btn-cancel" id="modalCancelBtn">ยกเลิก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== CONFIRM DIALOG (ใช้สำหรับลบ) ========== -->
+    <div class="modal-overlay" id="confirmOverlay">
+        <div class="modal-box" style="max-width:420px;">
+            <div class="modal-title">
+                <i class="fas fa-exclamation-triangle" style="color:#e74c3c;"></i> ยืนยันการลบ
+            </div>
+            <p style="margin-bottom:20px; color:var(--color-text-light);" id="confirmMessage">
+                คุณต้องการลบรายการนี้ใช่หรือไม่?
+            </p>
+            <div class="modal-actions">
+                <button class="btn-danger" id="confirmDeleteBtn"><i class="fas fa-trash"></i> ลบ</button>
+                <button class="btn-cancel" id="confirmCancelBtn">ยกเลิก</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================================================
+    JAVASCRIPT — script.js
+    ================================================================ -->
+    <script>
+        /**
+         * ============================================================
+         * script.js — BootBikeShop SPA
+         * ใช้ Vanilla JavaScript + LocalStorage
+         * ทุกฟังก์ชันมี Comment ภาษาไทย
+         * ============================================================
+         */
+
+        // ---------- ข้อมูลเริ่มต้น ----------
+        const DEFAULT_PRODUCTS = [{
+            id: 'p1',
+            name: 'Cafe Racer Custom Build',
+            price: 150000,
+            category: 'รถ',
+            description: 'มอเตอร์ไซค์สไตล์ Café Racer สร้างขึ้นเฉพาะตัว ด้วยเครื่องยนต์ 4 จังหวะ 750cc พร้อมชิ้นส่วนคุณภาพสูง',
+            image: 'https://images.unsplash.com/photo-1558981800-8b1aec6ec047?w=400&h=300&fit=crop'
+        }, {
+            id: 'p2',
+            name: 'Bobber Style Motorcycle',
+            price: 120000,
+            category: 'รถ',
+            description: 'สไตล์ Bobber เรียบหรู ตัวถังดำ-ครีม ท่อพ่นแบบคลาสสิก ฟีลวินเทจแท้',
+            image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=400&h=300&fit=crop'
+        }, {
+            id: 'p3',
+            name: 'Leather Riding Jacket',
+            price: 5500,
+            category: 'เสื้อผ้า',
+            description: 'แจ็คเก็ตหนังแท้ ดีไซน์วินเทจ กันลม ใส่สบาย เหมาะสำหรับการขับขี่ทุกรูปแบบ',
+            image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=300&fit=crop'
+        }, {
+            id: 'p4',
+            name: 'Vintage Open-Face Helmet',
+            price: 3200,
+            category: 'หมวกกันน๊อค',
+            description: 'หมวกกันน๊อคทรงเปิด ดีไซน์ย้อนยุค พร้อมกระบังหน้าแบบคลาสสิก มาตรฐานความปลอดภัยสูง',
+            image: 'https://images.unsplash.com/photo-1558981800-8b1aec6ec047?w=400&h=300&fit=crop'
+        }, {
+            id: 'p5',
+            name: 'Scrambler Custom',
+            price: 180000,
+            category: 'รถ',
+            description: 'มอเตอร์ไซค์ Scrambler พร้อมลุยทุกเส้นทาง ท่อสูง กันชนเหล็ก ดีไซน์เท่ห์',
+            image: 'https://images.unsplash.com/photo-1558981359-219d6364c9c8?w=400&h=300&fit=crop'
+        }, {
+            id: 'p6',
+            name: 'Riding Gloves',
+            price: 1800,
+            category: 'เสื้อผ้า',
+            description: 'ถุงมือหนังแท้ กันกระแทก ระบายอากาศ ใส่สบาย พร้อมป้องกันมือขณะขับขี่',
+            image: 'https://images.unsplash.com/photo-1529791389461-dc946893a9bc?w=400&h=300&fit=crop'
+        }, {
+            id: 'p7',
+            name: 'Full Face Helmet',
+            price: 4500,
+            category: 'หมวกกันน๊อค',
+            description: 'หมวกกันน๊อคแบบเต็มหน้า มาตรฐาน ECE 22.05 กันลม กันเสียง พร้อมระบบระบายอากาศ',
+            image: 'https://images.unsplash.com/photo-1558981800-8b1aec6ec047?w=400&h=300&fit=crop'
+        }];
+
+        const DEFAULT_CATEGORIES = ['รถ', 'เสื้อผ้า', 'หมวกกันน๊อค'];
+
+        const ADMIN_PASSWORD = '1234';
+
+        // ---------- State ----------
+        let products = [];
+        let categories = [];
+        let isAdmin = false;
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let deleteTargetId = null;
+        let editTargetId = null;
+
+        // ---------- DOM References ----------
+        const $ = (sel) => document.querySelector(sel);
+        const $$ = (sel) => document.querySelectorAll(sel);
+
+        const productGrid = $('#productGrid');
+        const searchInput = $('#searchInput');
+        const filterGroup = $('#filterGroup');
+        const adminPanel = $('#admin');
+        const adminNavLink = $('#adminNavLink');
+        const loginBtn = $('#loginBtn');
+        const loginOverlay = $('#loginOverlay');
+        const loginPassword = $('#loginPassword');
+        const btnLoginSubmit = $('#btnLoginSubmit');
+        const btnLoginCancel = $('#btnLoginCancel');
+        const btnLogout = $('#btnLogout');
+        const btnAddProduct = $('#btnAddProduct');
+        const btnAddCategory = $('#btnAddCategory');
+        const categoryList = $('#categoryList');
+        const modalOverlay = $('#modalOverlay');
+        const modalBox = $('#modalBox');
+        const modalTitleText = $('#modalTitleText');
+        const modalProductId = $('#modalProductId');
+        const modalName = $('#modalName');
+        const modalPrice = $('#modalPrice');
+        const modalCategory = $('#modalCategory');
+        const modalDescription = $('#modalDescription');
+        const modalImage = $('#modalImage');
+        const modalConfirmBtn = $('#modalConfirmBtn');
+        const modalCancelBtn = $('#modalCancelBtn');
+        const modalForm = $('#modalForm');
+        const confirmOverlay = $('#confirmOverlay');
+        const confirmMessage = $('#confirmMessage');
+        const confirmDeleteBtn = $('#confirmDeleteBtn');
+        const confirmCancelBtn = $('#confirmCancelBtn');
+        const toastContainer = $('#toastContainer');
+        const backToTop = $('#backToTop');
+        const themeToggle = $('#themeToggle');
+        const hamburger = $('#hamburger');
+        const navLinks = $('#navLinks');
+
+        // ============================================================
+        // ฟังก์ชันหลัก — LocalStorage
+        // ============================================================
+
+        /**
+         * loadProducts() — โหลดข้อมูลสินค้าจาก LocalStorage
+         * ถ้าไม่มีข้อมูล ให้ใช้ DEFAULT_PRODUCTS และบันทึก
+         */
+        function loadProducts() {
+            const stored = localStorage.getItem('bootbike_products');
+            if (stored) {
+                try { products = JSON.parse(stored); } catch (e) { products = []; }
+            }
+            if (!products || !Array.isArray(products) || products.length === 0) {
+                products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                saveProducts();
+            }
+            // ตรวจสอบว่า id ซ้ำหรือไม่ ถ้าซ้ำให้สร้างใหม่
+            const ids = new Set();
+            products = products.filter(p => {
+                if (ids.has(p.id)) return false;
+                ids.add(p.id);
+                return true;
+            });
+            saveProducts();
+            return products;
+        }
+
+        /**
+         * saveProducts() — บันทึกข้อมูลสินค้าลง LocalStorage
+         */
+        function saveProducts() {
+            localStorage.setItem('bootbike_products', JSON.stringify(products));
+        }
+
+        /**
+         * loadCategories() — โหลดหมวดหมู่จาก LocalStorage
+         */
+        function loadCategories() {
+            const stored = localStorage.getItem('bootbike_categories');
+            if (stored) {
+                try { categories = JSON.parse(stored); } catch (e) { categories = []; }
+            }
+            if (!categories || !Array.isArray(categories) || categories.length === 0) {
+                categories = [...DEFAULT_CATEGORIES];
+                saveCategories();
+            }
+            return categories;
+        }
+
+        /**
+         * saveCategories() — บันทึกหมวดหมู่ลง LocalStorage
+         */
+        function saveCategories() {
+            localStorage.setItem('bootbike_categories', JSON.stringify(categories));
+        }
+
+        // ============================================================
+        // ฟังก์ชัน Render
+        // ============================================================
+
+        /**
+         * renderProducts() — แสดงสินค้าตาม filter และ search
+         */
+        function renderProducts() {
+            let filtered = [...products];
+
+            // กรองตามหมวดหมู่
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(p => p.category === currentFilter);
+            }
+
+            // กรองตามคำค้นหา
+            if (searchQuery.trim()) {
+                const q = searchQuery.trim().toLowerCase();
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(q) ||
+                    p.description.toLowerCase().includes(q) ||
+                    p.category.toLowerCase().includes(q)
+                );
+            }
+
+            if (filtered.length === 0) {
+                productGrid.innerHTML = `
+                    <div class="empty-state" style="grid-column:1/-1;">
+                        <i class="fas fa-box-open"></i>
+                        <p>ไม่พบสินค้าตามที่ค้นหา</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(p => {
+                const isAdminView = isAdmin;
+                html += `
+                    <div class="product-card" data-id="${p.id}">
+                        <div class="card-img">
+                            <img src="${p.image || 'https://via.placeholder.com/400x300/1a1a1a/d4c5a9?text=BootBike'}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300/1a1a1a/d4c5a9?text=BootBike'">
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title">${p.name}</div>
+                            <div class="card-category"><span class="badge">${p.category}</span></div>
+                            <div class="card-price">฿${Number(p.price).toLocaleString()}</div>
+                            <div class="card-desc">${p.description || ''}</div>
+                            ${isAdminView ? `
+                                <div class="card-actions">
+                                    <button class="btn-edit" data-id="${p.id}"><i class="fas fa-pen"></i> แก้ไข</button>
+                                    <button class="btn-delete" data-id="${p.id}"><i class="fas fa-trash"></i> ลบ</button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            productGrid.innerHTML = html;
+
+            // Event listeners สำหรับปุ่มแก้ไข/ลบ (ถ้า admin)
+            if (isAdmin) {
+                document.querySelectorAll('.btn-edit').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = btn.dataset.id;
+                        openEditProduct(id);
+                    });
+                });
+                document.querySelectorAll('.btn-delete').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = btn.dataset.id;
+                        openConfirmDialog(id);
+                    });
+                });
+            }
+        }
+
+        /**
+         * renderCategories() — แสดงหมวดหมู่ใน filter และใน admin
+         */
+        function renderCategories() {
+            // Filter buttons
+            let filterHtml = `<button class="filter-btn active" data-category="all">ทั้งหมด</button>`;
+            categories.forEach(cat => {
+                const active = currentFilter === cat ? 'active' : '';
+                filterHtml += `<button class="filter-btn ${active}" data-category="${cat}">${cat}</button>`;
+            });
+            filterGroup.innerHTML = filterHtml;
+
+            // Event filter
+            filterGroup.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.category;
+                    renderProducts();
+                });
+            });
+
+            // Category list in admin
+            if (isAdmin) {
+                let catListHtml = '';
+                categories.forEach(cat => {
+                    catListHtml += `
+                        <div class="cat-item">
+                            ${cat}
+                            <div class="cat-actions">
+                                <button class="cat-edit" data-cat="${cat}"><i class="fas fa-pen"></i></button>
+                                <button class="cat-delete" data-cat="${cat}"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+                categoryList.innerHTML = catListHtml;
+
+                // Event แก้ไขหมวดหมู่
+                categoryList.querySelectorAll('.cat-edit').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const oldName = btn.dataset.cat;
+                        openEditCategory(oldName);
+                    });
+                });
+                // Event ลบหมวดหมู่
+                categoryList.querySelectorAll('.cat-delete').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const catName = btn.dataset.cat;
+                        openConfirmCategoryDelete(catName);
+                    });
+                });
+            }
+
+            // อัปเดต dropdown ใน modal
+            updateCategoryDropdown();
+        }
+
+        /**
+         * updateCategoryDropdown() — อัปเดต select ใน modal
+         */
+        function updateCategoryDropdown() {
+            const currentVal = modalCategory.value;
+            modalCategory.innerHTML = `<option value="">— เลือกหมวดหมู่ —</option>`;
+            categories.forEach(cat => {
+                const sel = cat === currentVal ? 'selected' : '';
+                modalCategory.innerHTML += `<option value="${cat}" ${sel}>${cat}</option>`;
+            });
+        }
+
+        /**
+         * renderAdminUI() — แสดง/ซ่อน UI ส่วน admin
+         */
+        function renderAdminUI() {
+            if (isAdmin) {
+                adminPanel.style.display = 'block';
+                adminNavLink.style.display = 'block';
+                loginBtn.innerHTML = '<i class="fas fa-user-cog"></i>';
+                loginBtn.title = 'Admin Panel';
+                document.querySelector('#admin').style.display = 'block';
+                renderCategories();
+                renderProducts();
+            } else {
+                adminPanel.style.display = 'none';
+                adminNavLink.style.display = 'none';
+                loginBtn.innerHTML = '<i class="fas fa-user-lock"></i>';
+                loginBtn.title = 'Admin Login';
+                document.querySelector('#admin').style.display = 'none';
+                renderProducts();
+            }
+        }
+
+        // ============================================================
+        // ฟังก์ชัน Search / Filter
+        // ============================================================
+
+        /**
+         * searchProducts() — เรียกใช้เมื่อพิมพ์ค้นหา
+         */
+        function searchProducts() {
+            searchQuery = searchInput.value;
+            renderProducts();
+        }
+
+        /**
+         * filterProducts() — เรียกใช้เมื่อเปลี่ยนหมวดหมู่ (จัดการผ่าน event)
+         */
+        function filterProducts(category) {
+            currentFilter = category;
+            renderProducts();
+        }
+
+        // ============================================================
+        // ฟังก์ชัน CRUD สินค้า
+        // ============================================================
+
+        /**
+         * addProduct() — เพิ่มสินค้าใหม่
+         */
+        function addProduct(productData) {
+            const newProduct = {
+                id: 'p' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+                name: productData.name.trim(),
+                price: Number(productData.price),
+                category: productData.category,
+                description: productData.description.trim(),
+                image: productData.image.trim() || ''
+            };
+            products.push(newProduct);
+            saveProducts();
+            renderProducts();
+            showToast('เพิ่มสินค้าเรียบร้อย', 'success');
+            return newProduct;
+        }
+
+        /**
+         * editProduct() — แก้ไขสินค้า
+         */
+        function editProduct(id, productData) {
+            const idx = products.findIndex(p => p.id === id);
+            if (idx === -1) {
+                showToast('ไม่พบสินค้าที่ต้องการแก้ไข', 'error');
+                return null;
+            }
+            products[idx] = {
+                ...products[idx],
+                name: productData.name.trim(),
+                price: Number(productData.price),
+                category: productData.category,
+                description: productData.description.trim(),
+                image: productData.image.trim() || ''
+            };
+            saveProducts();
+            renderProducts();
+            showToast('แก้ไขสินค้าเรียบร้อย', 'success');
+            return products[idx];
+        }
+
+        /**
+         * deleteProduct() — ลบสินค้า
+         */
+        function deleteProduct(id) {
+            const idx = products.findIndex(p => p.id === id);
+            if (idx === -1) {
+                showToast('ไม่พบสินค้าที่ต้องการลบ', 'error');
+                return false;
+            }
+            products.splice(idx, 1);
+            saveProducts();
+            renderProducts();
+            showToast('ลบสินค้าเรียบร้อย', 'info');
+            return true;
+        }
+
+        // ============================================================
+        // ฟังก์ชัน CRUD หมวดหมู่
+        // ============================================================
+
+        /**
+         * addCategory() — เพิ่มหมวดหมู่ใหม่
+         */
+        function addCategory(name) {
+            const trimmed = name.trim();
+            if (!trimmed) {
+                showToast('กรุณากรอกชื่อหมวดหมู่', 'error');
+                return false;
+            }
+            if (categories.includes(trimmed)) {
+                showToast('มีหมวดหมู่นี้อยู่แล้ว', 'error');
+                return false;
+            }
+            categories.push(trimmed);
+            saveCategories();
+            renderCategories();
+            renderProducts();
+            showToast('เพิ่มหมวดหมู่เรียบร้อย', 'success');
+            return true;
+        }
+
+        /**
+         * editCategory() — แก้ไขชื่อหมวดหมู่
+         */
+        function editCategory(oldName, newName) {
+            const trimmed = newName.trim();
+            if (!trimmed) {
+                showToast('กรุณากรอกชื่อหมวดหมู่', 'error');
+                return false;
+            }
+            if (oldName === trimmed) {
+                showToast('ชื่อหมวดหมู่ไม่เปลี่ยนแปลง', 'info');
+                return true;
+            }
+            if (categories.includes(trimmed)) {
+                showToast('มีหมวดหมู่นี้อยู่แล้ว', 'error');
+                return false;
+            }
+            const idx = categories.indexOf(oldName);
+            if (idx === -1) {
+                showToast('ไม่พบหมวดหมู่ที่ต้องการแก้ไข', 'error');
+                return false;
+            }
+            categories[idx] = trimmed;
+            // อัปเดต category ในสินค้าทั้งหมด
+            products.forEach(p => {
+                if (p.category === oldName) p.category = trimmed;
+            });
+            saveCategories();
+            saveProducts();
+            renderCategories();
+            renderProducts();
+            showToast('แก้ไขหมวดหมู่เรียบร้อย', 'success');
+            return true;
+        }
+
+        /**
+         * deleteCategory() — ลบหมวดหมู่
+         */
+        function deleteCategory(name) {
+            const idx = categories.indexOf(name);
+            if (idx === -1) {
+                showToast('ไม่พบหมวดหมู่ที่ต้องการลบ', 'error');
+                return false;
+            }
+            // ตรวจสอบว่ามีสินค้าในหมวดหมู่นี้หรือไม่
+            const hasProducts = products.some(p => p.category === name);
+            if (hasProducts) {
+                showToast('ไม่สามารถลบหมวดหมู่ที่มีสินค้าอยู่ได้', 'error');
+                return false;
+            }
+            categories.splice(idx, 1);
+            saveCategories();
+            renderCategories();
+            renderProducts();
+            showToast('ลบหมวดหมู่เรียบร้อย', 'info');
+            return true;
+        }
+
+        // ============================================================
+        // ฟังก์ชัน Login / Logout
+        // ============================================================
+
+        /**
+         * login() — ตรวจสอบรหัสผ่านและเข้าสู่ระบบ
+         */
+        function login(password) {
+            if (password === ADMIN_PASSWORD) {
+                isAdmin = true;
+                localStorage.setItem('bootbike_admin', 'true');
+                closeLogin();
+                renderAdminUI();
+                showToast('เข้าสู่ระบบ Admin สำเร็จ', 'success');
+                // เลื่อนไปที่ admin
+                document.querySelector('#admin').scrollIntoView({ behavior: 'smooth' });
+                return true;
+            } else {
+                showToast('รหัสผ่านไม่ถูกต้อง', 'error');
+                return false;
+            }
+        }
+
+        /**
+         * logout() — ออกจากระบบ Admin
+         */
+        function logout() {
+            isAdmin = false;
+            localStorage.removeItem('bootbike_admin');
+            renderAdminUI();
+            showToast('ออกจากระบบ Admin', 'info');
+            // ปิด modal ถ้าเปิด
+            closeModal();
+            closeConfirm();
+        }
+
+        // ============================================================
+        // ฟังก์ชัน Toast / Modal / Confirm
+        // ============================================================
+
+        /**
+         * showToast() — แสดง Toast Notification
+         * @param {string} message - ข้อความ
+         * @param {string} type - 'success' | 'error' | 'info'
+         */
+        function showToast(message, type = 'info') {
+            const iconMap = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                info: 'fa-info-circle'
+            };
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fas ${iconMap[type] || 'fa-info-circle'}"></i> ${message}`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(60px)';
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        /**
+         * showModal() — เปิด Modal สำหรับเพิ่ม/แก้ไขสินค้า
+         */
+        function showModal(title, productData = null) {
+            modalTitleText.textContent = title;
+            modalProductId.value = productData?.id || '';
+            modalName.value = productData?.name || '';
+            modalPrice.value = productData?.price || '';
+            modalCategory.value = productData?.category || '';
+            modalDescription.value = productData?.description || '';
+            modalImage.value = productData?.image || '';
+            updateCategoryDropdown();
+            if (productData?.category) {
+                modalCategory.value = productData.category;
+            }
+            modalOverlay.classList.add('active');
+        }
+
+        /**
+         * closeModal() — ปิด Modal
+         */
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            modalForm.reset();
+            modalProductId.value = '';
+        }
+
+        /**
+         * showConfirmDialog() — เปิด Confirm Dialog สำหรับลบสินค้า
+         */
+        function showConfirmDialog(message, onConfirm) {
+            confirmMessage.textContent = message;
+            confirmOverlay.classList.add('active');
+            // เก็บ callback
+            confirmDeleteBtn._onConfirm = onConfirm;
+        }
+
+        /**
+         * closeConfirm() — ปิด Confirm Dialog
+         */
+        function closeConfirm() {
+            confirmOverlay.classList.remove('active');
+            confirmDeleteBtn._onConfirm = null;
+            deleteTargetId = null;
+        }
+
+        // ============================================================
+        // ฟังก์ชันเปิด Modal เฉพาะ
+        // ============================================================
+
+        function openAddProduct() {
+            showModal('เพิ่มสินค้าใหม่');
+        }
+
+        function openEditProduct(id) {
+            const p = products.find(pr => pr.id === id);
+            if (!p) {
+                showToast('ไม่พบสินค้า', 'error');
+                return;
+            }
+            showModal('แก้ไขสินค้า', p);
+        }
+
+        function openConfirmDialog(id) {
+            deleteTargetId = id;
+            const p = products.find(pr => pr.id === id);
+            if (!p) {
+                showToast('ไม่พบสินค้า', 'error');
+                return;
+            }
+            showConfirmDialog(`คุณต้องการลบสินค้า "${p.name}" ใช่หรือไม่?`, () => {
+                if (deleteTargetId) {
+                    deleteProduct(deleteTargetId);
+                    deleteTargetId = null;
+                }
+                closeConfirm();
+            });
+        }
+
+        function openAddCategory() {
+            const name = prompt('กรอกชื่อหมวดหมู่ใหม่:');
+            if (name !== null) {
+                addCategory(name);
+            }
+        }
+
+        function openEditCategory(oldName) {
+            const newName = prompt('แก้ไขชื่อหมวดหมู่:', oldName);
+            if (newName !== null && newName !== oldName) {
+                editCategory(oldName, newName);
+            }
+        }
+
+        function openConfirmCategoryDelete(catName) {
+            showConfirmDialog(`คุณต้องการลบหมวดหมู่ "${catName}" ใช่หรือไม่? (สินค้าในหมวดหมู่นี้จะไม่ถูกลบ)`, () => {
+                deleteCategory(catName);
+                closeConfirm();
+            });
+        }
+
+        function openLogin() {
+            loginOverlay.classList.add('active');
+            loginPassword.value = '';
+            loginPassword.focus();
+        }
+
+        function closeLogin() {
+            loginOverlay.classList.remove('active');
+            loginPassword.value = '';
+        }
+
+        // ============================================================
+        // Event Listeners
+        // ============================================================
+
+        // --- Search ---
+        searchInput.addEventListener('input', searchProducts);
+
+        // --- Login ---
+        loginBtn.addEventListener('click', () => {
+            if (isAdmin) {
+                // ถ้า admin อยู่แล้ว ให้ scroll ไป admin
+                document.querySelector('#admin').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                openLogin();
+            }
+        });
+
+        btnLoginSubmit.addEventListener('click', () => {
+            login(loginPassword.value);
+        });
+
+        loginPassword.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') login(loginPassword.value);
+        });
+
+        btnLoginCancel.addEventListener('click', closeLogin);
+
+        // --- Logout ---
+        btnLogout.addEventListener('click', logout);
+
+        // --- Add Product ---
+        btnAddProduct.addEventListener('click', openAddProduct);
+
+        // --- Add Category ---
+        btnAddCategory.addEventListener('click', openAddCategory);
+
+        // --- Modal form submit ---
+        modalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = modalProductId.value;
+            const data = {
+                name: modalName.value,
+                price: parseFloat(modalPrice.value) || 0,
+                category: modalCategory.value,
+                description: modalDescription.value,
+                image: modalImage.value
+            };
+            if (!data.name.trim()) {
+                showToast('กรุณากรอกชื่อสินค้า', 'error');
+                return;
+            }
+            if (!data.category) {
+                showToast('กรุณาเลือกหมวดหมู่', 'error');
+                return;
+            }
+            if (data.price <= 0) {
+                showToast('กรุณากรอกราคาที่ถูกต้อง', 'error');
+                return;
+            }
+
+            if (id) {
+                editProduct(id, data);
+            } else {
+                addProduct(data);
+            }
+            closeModal();
+        });
+
+        modalCancelBtn.addEventListener('click', closeModal);
+
+        // --- Confirm ---
+        confirmDeleteBtn.addEventListener('click', () => {
+            if (typeof confirmDeleteBtn._onConfirm === 'function') {
+                confirmDeleteBtn._onConfirm();
+            } else {
+                closeConfirm();
+            }
+        });
+
+        confirmCancelBtn.addEventListener('click', closeConfirm);
+
+        // --- Close modal/confirm on overlay click ---
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+        confirmOverlay.addEventListener('click', (e) => {
+            if (e.target === confirmOverlay) closeConfirm();
+        });
+        loginOverlay.addEventListener('click', (e) => {
+            if (e.target === loginOverlay) closeLogin();
+        });
+
+        // --- Back to Top ---
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // --- Dark Mode Toggle ---
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            if (current === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('bootbike_theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('bootbike_theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+
+        // --- Hamburger Menu ---
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close menu when link clicked (mobile)
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // --- Smooth scroll for nav links ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ============================================================
+        // เริ่มต้นระบบ
+        // ============================================================
+
+        /**
+         * init() — ฟังก์ชันเริ่มต้น เรียกเมื่อโหลดหน้า
+         */
+        function init() {
+            // โหลดข้อมูล
+            loadProducts();
+            loadCategories();
+
+            // ตรวจสอบสถานะ Admin จาก LocalStorage
+            const adminStored = localStorage.getItem('bootbike_admin');
+            if (adminStored === 'true') {
+                isAdmin = true;
+            }
+
+            // ตรวจสอบ Theme
+            const themeStored = localStorage.getItem('bootbike_theme');
+            if (themeStored === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+
+            // Render
+            renderCategories();
+            renderAdminUI();
+            renderProducts();
+
+            // เปิด admin ถ้า login ไว้
+            if (isAdmin) {
+                document.querySelector('#admin').style.display = 'block';
+            }
+
+            console.log('BootBikeShop SPA เริ่มต้นทำงานแล้ว 🏍️');
+        }
+
+        // เริ่มต้นเมื่อ DOM พร้อม
+        document.addEventListener('DOMContentLoaded', init);
+
+        // ============================================================
+        // Export functions (สำหรับ debug)
+        // ============================================================
+        window.loadProducts = loadProducts;
+        window.saveProducts = saveProducts;
+        window.renderProducts = renderProducts;
+        window.searchProducts = searchProducts;
+        window.filterProducts = filterProducts;
+        window.addProduct = addProduct;
+        window.editProduct = editProduct;
+        window.deleteProduct = deleteProduct;
+        window.login = login;
+        window.logout = logout;
+        window.showToast = showToast;
+        window.showModal = showModal;
+    </script>
+</body>
+</html>
